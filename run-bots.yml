@@ -1,0 +1,31 @@
+name: Run Bots
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'  # Her 10 dakikada bir çalıştırır
+  workflow_dispatch:        # manuel başlatma butonu için
+
+jobs:
+  run-bots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: Run all bots
+        run: |
+          # Bot dosya isimlerini kendi repo dosya isimlerinle değiştir
+          python bot1.py &
+          python bot2.py &
+          python bot3.py &
+          python bot4.py &
+          python bot5.py &
+          python bot6.py &
+          python bot7.py &
+          python bot8.py &
+          wait
